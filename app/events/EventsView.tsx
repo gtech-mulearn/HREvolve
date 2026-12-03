@@ -193,8 +193,8 @@ export default function EventsView({ programs }: { programs: ProcessedPrograms }
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-12 sm:py-16">
         {/* Page Header */}
-        <div className="text-center mb-8 sm:mb-10 md:mb-12">
-          <Link 
+        <div className="text-center mt-6 mb-8 sm:mb-10 md:mb-12">
+          <Link
             href="/"
             className="inline-flex items-center transition-colors duration-200 mb-4 hover:opacity-80 text-sm sm:text-base"
             style={{ color: 'var(--text-secondary)' }}

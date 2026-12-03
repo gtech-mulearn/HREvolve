@@ -144,56 +144,6 @@ export default async function ChapterPage({ params }: { params: { city: string }
         </div>
       </section>
 
-      {/* Core team */}
-      <section id="team" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-primary mb-2">Core Team</h2>
-          <p className="text-secondary mb-10">The people who make HR Evolve {city.label} happen.</p>
-
-          {team.length === 0 ? (
-            <p className="text-secondary">Team details coming soon.</p>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
-              {team.map((member) => (
-                <div
-                  key={member.id}
-                  className="group rounded-2xl border border-custom bg-secondary p-5 sm:p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-strong"
-                >
-                  {member.imageUrl ? (
-                    <img
-                      src={member.imageUrl}
-                      alt={member.name}
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover mx-auto mb-4 keep-colors"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-semibold"
-                      style={{ backgroundColor: getAvatarColor(member.name, null) }}
-                    >
-                      {getUserInitials(member.name, null)}
-                    </div>
-                  )}
-                  <h3 className="!text-base sm:!text-lg font-bold text-primary">{member.name}</h3>
-                  {member.role && <p className="text-sm text-secondary mt-0.5">{member.role}</p>}
-                  {member.linkedinUrl && (
-                    <a
-                      href={member.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${member.name} on LinkedIn`}
-                      className="inline-flex items-center justify-center w-9 h-9 mt-3 rounded-full border border-custom text-primary transition-colors hover:bg-primary"
-                    >
-                      <LinkedinIcon />
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
       {/* Events */}
       <section id="events" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-secondary">
         <div className="max-w-6xl mx-auto">
@@ -378,6 +328,56 @@ export default async function ChapterPage({ params }: { params: { city: string }
           <SponsorSlider sponsors={sponsors} />
         </section>
       )}
+
+      {/* Core team */}
+      <section id="team" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-primary mb-2">Core Team</h2>
+          <p className="text-secondary mb-10">The people who make HR Evolve {city.label} happen.</p>
+
+          {team.length === 0 ? (
+            <p className="text-secondary">Team details coming soon.</p>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+              {team.map((member) => (
+                <div
+                  key={member.id}
+                  className="group rounded-2xl border border-custom bg-secondary p-5 sm:p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-strong"
+                >
+                  {member.imageUrl ? (
+                    <img
+                      src={member.imageUrl}
+                      alt={member.name}
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover mx-auto mb-4 keep-colors"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-semibold"
+                      style={{ backgroundColor: getAvatarColor(member.name, null) }}
+                    >
+                      {getUserInitials(member.name, null)}
+                    </div>
+                  )}
+                  <h3 className="!text-base sm:!text-lg font-bold text-primary">{member.name}</h3>
+                  {member.role && <p className="text-sm text-secondary mt-0.5">{member.role}</p>}
+                  {member.linkedinUrl && (
+                    <a
+                      href={member.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${member.name} on LinkedIn`}
+                      className="inline-flex items-center justify-center w-9 h-9 mt-3 rounded-full border border-custom text-primary transition-colors hover:bg-primary"
+                    >
+                      <LinkedinIcon />
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Other chapters */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">

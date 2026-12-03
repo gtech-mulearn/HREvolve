@@ -41,7 +41,7 @@ export default async function Home() {
         <HeroSlideshow images={['/s1.jpg', '/s2.jpg', '/s3.jpg', '/s4.jpg']} />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/75" />
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 text-center">
-          <a
+          {/* <a
             href={ELEVATE_CURRENT.url}
             target="_blank"
             rel="noopener noreferrer"
@@ -49,7 +49,7 @@ export default async function Home() {
           >
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             {ELEVATE_CURRENT.name} · {ELEVATE_CURRENT.edition}
-          </a>
+          </a> */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold mb-6 sm:mb-8 text-white drop-shadow-2xl leading-[1.05] tracking-tight">
             The future of work
             <br />
