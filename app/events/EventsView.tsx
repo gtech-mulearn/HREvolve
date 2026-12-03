@@ -7,7 +7,7 @@ import SiteHeader from '@/components/SiteHeader'
 import { useTheme } from '../theme-provider'
 import { ProgramData, type ProcessedPrograms, formatDate, isEventSoon, getFallbackImageUrl, getGoogleDriveUrls, CITY_LABELS, getEventLink } from '../utils/sheetsApi'
 import { CITY_VALUES, type CityValue } from '@/lib/cities'
-import { ELEVATE_CURRENT } from '@/lib/elevate'
+import { ELEVATE_CURRENT, isCurrentElevateEvent } from '@/lib/elevate'
 import ElevateUpcomingCard from '@/components/ElevateUpcomingCard'
 
 interface ProgramCardProps {
@@ -161,11 +161,14 @@ export default function EventsView({ programs }: { programs: ProcessedPrograms }
     past: programs.past.filter((program) => program.is_flagship === (programType === 'flagship')),
   };
 
-  // The current Elevate edition shows as a featured card until it's added as a dated event
+  // The current Elevate edition shows as a featured card until it's added as a dated
+  // event; once added it appears in Upcoming or Past like any other edition.
   const showElevateCard =
     programType === 'flagship' &&
     (cityFilter === 'all' || cityFilter === ELEVATE_CURRENT.city) &&
-    !programs.upcoming.some((p) => p.is_flagship && p.city === ELEVATE_CURRENT.city);
+    ![...programs.upcoming, ...programs.past].some((p) =>
+      isCurrentElevateEvent({ isFlagship: p.is_flagship, city: p.city, date: p.date })
+    );
   const upcomingCount = filterByCity(typeFiltered.upcoming).length + (showElevateCard ? 1 : 0);
 
   useEffect(() => {

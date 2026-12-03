@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ELEVATE_CURRENT } from '@/lib/elevate'
+import { ELEVATE_CURRENT, ELEVATE_CURRENT_YEAR, isCurrentElevateEvent } from '@/lib/elevate'
 import { CITY_LABELS } from '@/lib/cities'
 import { getEventLink, type ProgramData, type ProcessedPrograms } from '../utils/sheetsApi'
 
@@ -14,7 +14,7 @@ interface Edition {
 }
 
 // Builds the Elevate timeline from published flagship events, adding the current
-// edition (lib/elevate.ts) as "Next up" if it isn't in the events list yet.
+// edition (lib/elevate.ts) as "Next up" if it hasn't been added as an event yet.
 function buildEditions(upcoming: ProgramData[], past: ProgramData[]): Edition[] {
   const toEdition = (p: ProgramData, isNext: boolean): Edition => ({
     key: `${p.title}-${p.date}`,
@@ -31,11 +31,13 @@ function buildEditions(upcoming: ProgramData[], past: ProgramData[]): Edition[] 
     ...upcoming.filter((p) => p.is_flagship).map((p) => toEdition(p, true)),
   ]
 
-  const currentListed = upcoming.some((p) => p.is_flagship && p.city === ELEVATE_CURRENT.city)
+  const currentListed = [...upcoming, ...past].some((p) =>
+    isCurrentElevateEvent({ isFlagship: p.is_flagship, city: p.city, date: p.date })
+  )
   if (!currentListed) {
     editions.push({
       key: 'current',
-      year: `20${ELEVATE_CURRENT.name.match(/'(\d{2})/)?.[1] ?? ''}`,
+      year: ELEVATE_CURRENT_YEAR,
       city: CITY_LABELS[ELEVATE_CURRENT.city],
       title: `${ELEVATE_CURRENT.name} · ${ELEVATE_CURRENT.edition}`,
       line: `Next up · ${ELEVATE_CURRENT.status}`,

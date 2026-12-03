@@ -62,14 +62,12 @@ export default async function Home() {
             Bold ideas. Real stories. The people leaders shaping Kerala&apos;s workplaces - all in one room.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <a
-              href={ELEVATE_CURRENT.url}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/events"
               className="inline-flex items-center gap-2 px-7 sm:px-9 py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-bold bg-gradient-to-r from-amber-400 to-orange-500 !text-black no-underline shadow-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-orange-500/40"
             >
-              Explore {ELEVATE_CURRENT.name} →
-            </a>
+              Explore Monthly Sessions →
+            </Link>
             <a
               href="#about"
               className="inline-block px-7 py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-semibold border border-white/60 !text-white no-underline transition-colors duration-300 hover:bg-white/10"

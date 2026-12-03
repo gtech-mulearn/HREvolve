@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import { CITIES, getCityBySlug, type CityValue } from '@/lib/cities'
-import { ELEVATE_CURRENT } from '@/lib/elevate'
+import { ELEVATE_CURRENT, isCurrentElevateEvent } from '@/lib/elevate'
 import { getCurrentMonthSponsors } from '@/lib/sponsors'
 import { convertGoogleDriveUrl, formatDate } from '@/app/utils/sheetsApi'
 import SiteHeader from '@/components/SiteHeader'
@@ -95,8 +95,8 @@ export default async function ChapterPage({ params }: { params: { city: string }
   const [team, upcoming, past, pastElevate, sponsors] = data
 
   const hostsElevate = ELEVATE_CURRENT.city === city.value
-  // Featured until the edition is added as a dated event (see lib/elevate.ts)
-  const showElevateCard = hostsElevate && !upcoming.some((e) => e.isFlagship)
+  // Featured until the edition is added as a dated event, upcoming or past (see lib/elevate.ts)
+  const showElevateCard = hostsElevate && ![...upcoming, ...pastElevate].some(isCurrentElevateEvent)
   const otherCities = CITIES.filter((c) => c.value !== city.value)
 
   return (
